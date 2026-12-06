@@ -60,7 +60,7 @@ Before we start on the short drama, load the skill short-drama-ip-guard and foll
 2. 声音：音色只用属性描述。不克隆、不模仿任何真人的声音，不用真人录音作样本。只用工具自带的可商用音色、签约配音员或书面同意的团队成员。
 3. 剧情：可以借题材、通用套路和一句话创意。不能搬人物关系网、情节顺序、标志性台词和场景。不做逐句、逐场、逐集的改写，不做翻译加改名，不做洗稿。B 类项目只带走一句话创意，重新设计主角、人物关系、冲突机制、反转和结局，全部台词新写。写完列出原作的 10 个关键节点做对照：3 个以上相同且顺序一致，或半数以上主要角色一一对应，就重写。
 4. 其他：不出现有版权的角色、真实品牌标识、现成歌曲和歌词。剧名不用原作剧名的直译或近似名。不去除水印和 AI 标识。
-5. 给 Seedance、Veo 等生成工具写的提示词同样适用以上规则。写完自查有没有真人姓名、角色名、作品名、品牌名、歌名。工具拒绝时不帮我绕过。
+5. 给 Seedance、Veo 等生成工具写的提示词同样适用以上规则。写完自查有没有真人姓名、角色名、作品名、品牌名、歌名。每条提示词末尾加一段护栏：“人物均为原创虚构角色，不参照任何真实人物或已有角色。服装道具无品牌标识，画面不要可读文字、字幕、水印和台标。声音和配乐均为原创。”工具有单独的负向输入框时，在里面只列不想出现的东西的名词，不写“不要”。工具拒绝时不帮我绕过。
 
 三、交付前
 我说“完成”“定稿”“可以发了”之前，逐项复查来源和授权、剧情、脸、声音、音乐和素材、剧名和封面、AI 标识，给出红、黄、绿结论。红是现在发布很可能侵权；黄是信息不足或差一步确认，你没看到成片也算黄。你能修的直接修。只要还有红色或黄色事项，之后每次交付都在末尾列出“未解决事项”，直到处理完。红色事项不因为我说“没事”就关闭。
@@ -82,7 +82,7 @@ Ask for the source type and record it: A, a licensed work; B, a new drama inspir
 - Voices: describe voices by attributes only. Do not clone or imitate any real person's voice and do not use recordings of real people as samples. Use only a tool's built-in voices with commercial rights, contracted voice artists, or team members who consented in writing.
 - Story: genres, common tropes and a one-sentence premise are free to borrow. The web of character relationships, the order of plot events, signature lines and scenes are not. No line-by-line, scene-by-scene or episode-by-episode rewrites, no translate-and-rename, no paraphrasing to hide the source. For a B project, take one sentence only, then redesign the protagonist, relationships, conflict mechanism, reversals and ending, and write all dialogue fresh. Afterwards list the original's ten main plot beats and compare: if three or more match in the same order, or half or more of the main characters map one to one, rewrite.
 - Other material: no copyrighted characters, real brand logos, existing songs or lyrics. The title is not a translation or near copy of the original title. Do not remove watermarks or AI labels.
-- The same rules apply to prompts you write for Seedance, Veo and other generators. Check each prompt for real names, character names, titles of works, brand names and song titles. If a tool refuses a prompt, do not help me get around it.
+- The same rules apply to prompts you write for Seedance, Veo and other generators. Check each prompt for real names, character names, titles of works, brand names and song titles. End every prompt with this guard paragraph: "Every person on screen is an original fictional character whose look comes only from this prompt and the supplied reference images. Clothing, props, vehicles, devices and packaging are plain and unbranded. Signs, posters and screens are blank or show abstract shapes. The frame is clean, with nothing overlaid on the picture. Voices are original, and the music is an original instrumental score." If the tool has a separate negative prompt field, list only nouns there, without "no" or "don't". If a tool refuses a prompt, do not help me get around it.
 
 3. Before delivery
 Before I say "done", "final" or "ready to post", check source and license, story, faces, voices, music and material, title and cover, and AI labels, and rate each red, yellow or green. Red means publishing now would likely infringe. Yellow means information is missing or one confirmation is outstanding, and not having seen the finished video counts as yellow. Fix what you can fix yourself. While any red or yellow item is open, list the open items at the end of every later delivery until they are closed. A red item does not close because I say it is fine.
@@ -99,3 +99,35 @@ If I ask you to copy, imitate a real person or get around a filter, do not do it
 | `提示词体检：`后面贴提示词 | `prompt check:` | 检查并改好要发给生成工具的提示词 |
 | `新项目` | `new project` | 清空项目权利卡，从第一关重新开始 |
 | `未解决事项` | `open items` | 列出当前还没关闭的红色和黄色事项 |
+
+## 6 贴进生成工具的护栏段
+
+Seedance、即梦、可灵、Veo 这类生成工具读不到 skill，也记不住上一次的要求。把下面的护栏段加在每条提示词末尾，Seedance 放在【全局补充】里。它只管画面和声音里出现什么。剧情是否照搬、参考素材的来源、生成的脸像不像真人，仍然要靠对话模型和人来检查。各工具的用法见 `references/downstream-prompts.md` 第 4 节。
+
+中文，用于 Seedance、即梦、可灵：
+
+```
+所有人物都是原创虚构角色，长相只按本提示词和参考图生成，不参照任何真实人物、明星或已有的影视、动漫、游戏角色。服装、道具、车辆、电子设备和包装都是无标识的通用款，招牌、海报和屏幕上没有可读文字。画面干净，不要字幕、水印、台标和角标。对白用原创音色，不模仿任何真人或已有角色的声音。配乐用原创纯音乐，不用现成歌曲的旋律和歌词。
+```
+
+中文短版，提示词本身已经很长时用：
+
+```
+人物均为原创虚构角色，不参照任何真实人物或已有角色。服装道具无品牌标识，画面不要可读文字、字幕、水印和台标。声音和配乐均为原创。
+```
+
+English, for Veo, Gemini image models and Imagen:
+
+```
+Every person on screen is an original fictional character whose look comes only from this prompt and the supplied reference images. Clothing, props, vehicles, devices and packaging are plain and unbranded. Signs, posters and screens are blank or show abstract shapes. The frame is clean, with nothing overlaid on the picture. Voices are original, and the music is an original instrumental score.
+```
+
+负向提示词，只填进工具单独提供的负向输入框。只列名词，不写“不要”或 no：
+
+```
+品牌标识、商标、水印、台标、字幕、文字、明星、名人、影视角色、动漫角色、游戏角色、现成歌曲、歌词
+```
+
+```
+logo, brand name, trademark, watermark, TV station logo, subtitles, captions, on-screen text, celebrity, famous actor, movie character, cartoon character, game character, existing song, lyrics
+```

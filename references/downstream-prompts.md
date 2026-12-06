@@ -9,7 +9,7 @@
 1. 写之前
 2. 不要写的内容和替换方法
 3. 参考图、参考视频和参考音频
-4. 负面提示词
+4. 护栏段和负向提示词
 5. 被工具拒绝时
 6. 保留 AI 标识
 7. 正反例
@@ -56,15 +56,64 @@
 
 每条提示词后面记一行参考素材的来源，交付前复查时要用。
 
-## 4 负面提示词
+## 4 护栏段和负向提示词
 
-工具支持时加上：
+生成工具不会遵守规则，也记不住上一次的要求。能做的是在每条提示词末尾加一段护栏，把画面和声音里不该出现的东西写明。护栏段管不了三件事：剧情是否照搬，参考素材从哪里来，生成的脸像不像真人。这三件事照旧按本文件其他各节和交付前复查处理。
+
+中文护栏段，用于 Seedance、即梦、可灵。Seedance 的提示词把它放在最后的【全局补充】里：
 
 ```
-no logos, no brand names, no watermarks, no on-screen text, no recognizable celebrities, no copyrighted characters
+所有人物都是原创虚构角色，长相只按本提示词和参考图生成，不参照任何真实人物、明星或已有的影视、动漫、游戏角色。服装、道具、车辆、电子设备和包装都是无标识的通用款，招牌、海报和屏幕上没有可读文字。画面干净，不要字幕、水印、台标和角标。对白用原创音色，不模仿任何真人或已有角色的声音。配乐用原创纯音乐，不用现成歌曲的旋律和歌词。
 ```
 
-负面提示词能减少问题，不能保证结果。画面里还是可能出现标识或与真人相似的脸，生成后照样要检查。
+短版，提示词本身已经很长时用：
+
+```
+人物均为原创虚构角色，不参照任何真实人物或已有角色。服装道具无品牌标识，画面不要可读文字、字幕、水印和台标。声音和配乐均为原创。
+```
+
+英文护栏段，用于 Veo、Gemini 图像模型和 Imagen。全部写成正面描述，不用 no 和 don't：
+
+```
+Every person on screen is an original fictional character whose look comes only from this prompt and the supplied reference images. Clothing, props, vehicles, devices and packaging are plain and unbranded. Signs, posters and screens are blank or show abstract shapes. The frame is clean, with nothing overlaid on the picture. Voices are original, and the music is an original instrumental score.
+```
+
+负向提示词只填进工具单独提供的负向输入框。只列名词，不写“不要”或 no：
+
+```
+品牌标识、商标、水印、台标、字幕、文字、明星、名人、影视角色、动漫角色、游戏角色、现成歌曲、歌词
+```
+
+```
+logo, brand name, trademark, watermark, TV station logo, subtitles, captions, on-screen text, celebrity, famous actor, movie character, cartoon character, game character, existing song, lyrics
+```
+
+各工具的用法：
+
+| 工具 | 护栏段 | 负向输入框 |
+|---|---|---|
+| Seedance、即梦 | 中文版，放在【全局补充】。2.5 的使用指南给的写法就是直接写“不要字幕；无任何文字出现” | 界面有就填中文清单，没有就只用护栏段 |
+| 可灵 | 中文版，放在提示词末尾 | 填中文清单。这个输入框本身表示排除，不用加否定词 |
+| Veo | 英文版。Google 的提示词指南不建议用 no、don't 这类指令词 | 用 API 或 Vertex AI 时填英文清单 |
+| Gemini 图像模型、Imagen | 英文版。官方建议用正面描述代替“没有某物” | 不用 |
+| 其他工具 | 先用短版。工具的说明不支持否定写法时，改用英文版那样的正面描述 | 有输入框就填清单 |
+
+使用时注意：
+
+- 护栏段要短。整条提示词过长时，生成工具会忽略其中一部分，长提示词配短版。
+- 剧情需要画面里出现文字时，删掉“没有可读文字”那一句，并写明要出现的文字。
+- 这场戏不要音乐时，把配乐那一句换成“不要背景音乐”。
+- “水印”指模型自己画出来的角标和仿冒标识。平台加的 AI 标识不受影响，也不去除，见第 6 节。
+- 护栏段里不写任何具体的人名、角色名、品牌名和歌名。把要避开的名字写进去，反而会把模型引过去。
+- 护栏段和负向提示词能减少问题，不能保证结果。画面里还是可能出现标识或与真人相似的脸，生成后照样要检查。
+
+各工具的写法核对于 2026 年 12 月 7 日，工具改版后以各家的提示词指南为准。依据：
+
+- Google Cloud, Veo on Vertex AI video generation prompt guide：https://docs.cloud.google.com/vertex-ai/generative-ai/docs/video/video-gen-prompt-guide
+- Google Cloud, Gemini image generation best practices：https://docs.cloud.google.com/vertex-ai/generative-ai/docs/multimodal/gemini-image-generation-best-practices
+- Seedance 2.5 官方用户手册的整理（提示词四段公式）：https://www.hiapi.ai/zh/blog/seedance-2-5-user-guide
+- Seedance 2.5 使用指南（否定写法）：https://www.tahou.com/article/213501087636684805
+- 可灵负向提示词的写法（第三方指南）：https://pollo.ai/zh/hub/kling-ai-best-negative-prompts
 
 ## 5 被工具拒绝时
 
@@ -120,7 +169,7 @@ no logos, no brand names, no watermarks, no on-screen text, no recognizable cele
 
 1. 逐条对照第 2 节，标出有问题的词。
 2. 问清参考素材的来源。
-3. 给出改好的版本，保留用户想要的画面效果。
+3. 给出改好的版本，保留用户想要的画面效果，末尾补上第 4 节的护栏段。
 4. 用一两句话说明改了什么、为什么改。
 
 输出格式：
@@ -140,8 +189,8 @@ no logos, no brand names, no watermarks, no on-screen text, no recognizable cele
 
 ```
 镜头 03
-提示词：……
-负面提示词：……
+提示词：……（末尾带护栏段）
+负向提示词：……（工具有单独的输入框时填）
 角色：CHAR_A、CHAR_C
 参考素材：CHAR_A 定妆图（自己生成，文件名 xxx）
 音色：VOICE_A（工具自带音色，名称 xxx）

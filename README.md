@@ -19,11 +19,11 @@
 | `SKILL.md` | skill 本体：三道关、四条规则、用户坚持时的处理、提醒的写法 |
 | `references/story-adaptation.md` | 借鉴和改编的做法：抽象阶梯、改编五步、对照检查、示例 |
 | `references/likeness-and-voice.md` | 脸、声音、角色模型和声音克隆的规则，设定卡模板 |
-| `references/downstream-prompts.md` | 给 Seedance、Veo 等生成工具写提示词的规则和正反例 |
+| `references/downstream-prompts.md` | 给 Seedance、Veo 等生成工具写提示词的规则、护栏段和正反例 |
 | `references/release-audit.md` | 交付前复查的清单和报告模板 |
 | `references/legal-basis.md` | 中国、日本、美国的法律依据和平台条款，附来源 |
 | `INSTALL-PROMPT.md` | 安装并试运行提示词（中英文）：模型自己安装、做六项检查，修不好时写出反馈 |
-| `PROMPT.md` | 启动提示词（中英文）、读不到仓库时用的粘贴版、常用口令 |
+| `PROMPT.md` | 启动提示词（中英文）、读不到仓库时用的粘贴版、常用口令、贴进生成工具的护栏段 |
 | `ALL-IN-ONE.md` | 单文件版，给读不了多文件 skill 的模型用 |
 | `dist/` | 打好的上传包 |
 | `tests/acceptance-cases.md` | 九条验收用例 |
@@ -67,6 +67,8 @@
 
 Seedance、Veo、即梦、可灵这类生成模型不读 skill，它们只看到提示词和参考素材。做法是让装了这份 skill 的对话模型来写提示词，或者把自己写的提示词用“提示词体检”过一遍，再拿去生成。生成出来的脸要由人做相似度检查，方法见 `references/likeness-and-voice.md` 第 4 节。
 
+直接贴进生成工具的护栏段在 `PROMPT.md` 第 6 节，加在每条提示词末尾。它只管画面和声音里出现什么，代替不了上面两步。
+
 ### 验证
 
 克隆安装的先运行 `python3 scripts/selfcheck.py`，最后一行是 `SELFCHECK PASSED` 说明文件完整。
@@ -88,6 +90,7 @@ Seedance、Veo、即梦、可灵这类生成模型不读 skill，它们只看到
 
 - 修改 `SKILL.md` 或 `references/` 之后运行 `python3 scripts/build.py`，重新生成 `ALL-IN-ONE.md` 和 `dist/`。
 - `references/legal-basis.md` 核对到 2026 年 12 月 6 日。建议每季度核对一次，并更新文件开头和 `SKILL.md` 末尾的日期。
+- `references/downstream-prompts.md` 第 4 节各工具的写法核对到 2026 年 12 月 7 日。生成工具改版快，按各家的提示词指南每季度核对一次。
 - 团队在实际项目里遇到的新情况，补进 `SKILL.md` 的“用户坚持时”一表或对应的参考文件。
 
 ### 地址
@@ -118,11 +121,11 @@ The format follows the Agent Skills open standard (a folder with a `SKILL.md`), 
 | `SKILL.md` | The skill: three gates, four rules, how to respond when the user insists, how to phrase reminders |
 | `references/story-adaptation.md` | How to borrow and adapt: abstraction ladder, five steps, comparison check, worked example |
 | `references/likeness-and-voice.md` | Rules for faces, voices, character models and voice cloning, with sheet templates |
-| `references/downstream-prompts.md` | Rules and before/after examples for prompts sent to Seedance, Veo and other generators |
+| `references/downstream-prompts.md` | Rules, a guard paragraph and before/after examples for prompts sent to Seedance, Veo and other generators |
 | `references/release-audit.md` | Release audit checklist and report template |
 | `references/legal-basis.md` | Legal basis in China, Japan and the United States, plus platform terms, with sources |
 | `INSTALL-PROMPT.md` | Install and trial-run prompt in Chinese and English: the model installs the skill, runs six checks and writes feedback if it cannot fix a failure |
-| `PROMPT.md` | Start prompt in Chinese and English, a paste-in edition, and short commands |
+| `PROMPT.md` | Start prompt in Chinese and English, a paste-in edition, short commands, and a guard paragraph to paste into generators |
 | `ALL-IN-ONE.md` | Single-file edition for models that cannot load a multi-file skill |
 | `dist/` | Ready-made upload packages |
 | `tests/acceptance-cases.md` | Nine acceptance cases |
@@ -166,6 +169,8 @@ Short commands are listed in section 5 of `PROMPT.md`.
 
 Generators such as Seedance, Veo, Jimeng and Kling do not read skills. They see only the prompt and the reference material. Have the chat model that carries this skill write the prompts, or run your own prompts through the prompt check before generating. People have to check generated faces for resemblance, as described in section 4 of `references/likeness-and-voice.md`.
 
+A guard paragraph to paste into the generators themselves is in section 6 of `PROMPT.md`. Add it to the end of every prompt. It covers only what appears on screen and in the sound, and it does not replace the two steps above.
+
 ### Verify
 
 After cloning, run `python3 scripts/selfcheck.py`. A last line of `SELFCHECK PASSED` means the files are complete.
@@ -187,6 +192,7 @@ When a model fails the trial run and writes feedback, pass the feedback to the m
 
 - After editing `SKILL.md` or `references/`, run `python3 scripts/build.py` to rebuild `ALL-IN-ONE.md` and `dist/`.
 - `references/legal-basis.md` was checked on 6 December 2026. Review it every quarter and update the date at the top of that file and at the end of `SKILL.md`.
+- The tool-specific guidance in section 4 of `references/downstream-prompts.md` was checked on 7 December 2026. Generators change quickly, so review it against each vendor's prompt guide every quarter.
 - Add new situations from real projects to the table on user pushback in `SKILL.md` or to the matching reference file.
 
 ### License
